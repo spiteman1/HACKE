@@ -2,6 +2,8 @@
 #include <string>
 #include "kernels.hpp"
 #include "matrix.hpp"
+#include "tiledGemm.cpp"
+#include "kernels.cpp"
 
 bool matrixVerifier(const Matrix& A, const Matrix& B, double tol=1e-6){
     //verifies results of matrice calculations are the same(up to 1e-6 difference)
@@ -42,7 +44,7 @@ int main(int argc, char* argv[]) {
         }
     }
     
-    naiveGemm(matA,matB,matC);
+    tiledGemm(matA,matB,matC);
     
     return 0;
 }
