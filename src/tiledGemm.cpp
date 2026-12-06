@@ -4,13 +4,17 @@
 #include "matrix.hpp"
 #include <iostream>
 #include <algorithm>
+#include <string>
 
 void tiledGemm(Matrix& A,
                 Matrix& B,
                 Matrix& C                            
 ){  
-    double SINGLE_THEORETICAL_PEAK=81.6;//single core theoretical peak on my CPU -AMD Ryzen 7 PRO 8840HS / need function to change this depending on host
     std::size_t size= A.size();
+    Matrix expectedC(size,0.0);
+    naiveGemm(A,B,expectedC);
+    double SINGLE_THEORETICAL_PEAK=81.6;//single core theoretical peak on my CPU -AMD Ryzen 7 PRO 8840HS / need function to change this depending on host
+   
     double inputNum=0.0;
     std::size_t blockSize=64;
     auto start =std::chrono::steady_clock::now();
@@ -47,5 +51,9 @@ void tiledGemm(Matrix& A,
 
     double GFLOPS= totalFlops/ (seconds*giga);
     double pct_peak = (GFLOPS / SINGLE_THEORETICAL_PEAK) * 100.0;
-    std::cout << size << "," << seconds << "," << GFLOPS << "," << pct_peak << "\n";
+    bool correct= matrixVerifier(C,expectedC);
+    std::string match="";
+    if(correct){match= "Correct Result" ;}
+    else{match="Incorrect Result";}
+    std::cout << size << "," << seconds << "," << GFLOPS << "," << pct_peak << "," << match << "\n";
 }

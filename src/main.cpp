@@ -2,25 +2,8 @@
 #include <string>
 #include "kernels.hpp"
 #include "matrix.hpp"
-#include "tiledGemm.cpp"
-#include "kernels.cpp"
 
-bool matrixVerifier(const Matrix& A, const Matrix& B, double tol=1e-6){
-    //verifies results of matrice calculations are the same(up to 1e-6 difference)
-    if (A.size() != B.size()){
-        return false;
-    }
-    std::size_t n = A.size();
-    for (std::size_t r = 0; r < n; ++r) {
-        for (std::size_t c = 0; c < n; ++c) {
-            if (std::abs(A(r, c) - B(r, c)) > tol) {
-                return false;
-            }
-        }
-    }
 
-    return true;
-}
 
 int main(int argc, char* argv[]) {
     std::size_t N = 256; 

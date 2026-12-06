@@ -6,9 +6,9 @@
 
 void sanity_check() {}
 
-void naiveGemm(Matrix& A,
-                Matrix& B,
-                Matrix& C                            
+void naiveGemm( const Matrix& A,
+                const Matrix& B,
+                 Matrix& C                            
 ){  
     double SINGLE_THEORETICAL_PEAK=81.6;//single core theoretical peak on my CPU -AMD Ryzen 7 PRO 8840HS / need function to change this depending on host
     std::size_t size= A.size();
@@ -33,7 +33,7 @@ void naiveGemm(Matrix& A,
 
     double GFLOPS= totalFlops/ (seconds*giga);
     double pct_peak = (GFLOPS / SINGLE_THEORETICAL_PEAK) * 100.0;
-    std::cout << size << "," << seconds << "," << GFLOPS << "," << pct_peak << "\n";
+    //std::cout << size << "," << seconds << "," << GFLOPS << "," << pct_peak << "," << " naive" << "\n";
 }
 double getRandomValue(double min, double max){
         static std::random_device rd;
@@ -54,4 +54,21 @@ void printMatrix(Matrix A){
         }
         std::cout << "\n";
     }}
+}
+bool matrixVerifier(const Matrix& A, const Matrix& B ){
+    //verifies results of matrice calculations are the same(up to 1e-6 difference)
+    if (A.size() != B.size()){
+        return false;
+    }
+    double tol= tol=1e-6;
+    std::size_t n = A.size();
+    for (std::size_t r = 0; r < n; ++r) {
+        for (std::size_t c = 0; c < n; ++c) {
+            if (std::abs(A(r, c) - B(r, c)) > tol) {
+                return false;
+            }
+        }
+    }
+
+    return true;
 }
